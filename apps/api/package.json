@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "bun --watch src/index.ts",
     "build": "bun build src/index.ts --target bun --outdir dist",
-    "start": "bun dist/index.js"
+    "start": "bun dist/index.js",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "bun src/migrate.ts"
   },
   "dependencies": {
     "@saga/shared": "workspace:*",
