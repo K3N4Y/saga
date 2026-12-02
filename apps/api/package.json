@@ -9,6 +9,12 @@
     "start": "bun dist/index.js"
   },
   "dependencies": {
-    "@saga/shared": "workspace:*"
+    "@saga/shared": "workspace:*",
+    "better-auth": "^1.7.29",
+    "drizzle-orm": "^0.45.4",
+    "hono": "^4.13.23"
+  },
+  "devDependencies": {
+    "drizzle-kit": "^0.31.11"
   }
 }
