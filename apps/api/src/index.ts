@@ -1,8 +1,6 @@
-import { greet } from "@saga/shared";
+import { app } from "./app";
 
-const server = Bun.serve({
+export default {
   port: Number(process.env.PORT ?? 3000),
-  fetch: () => new Response(greet("saga")),
-});
-
-console.log(`api en ${server.url}`);
+  fetch: app.fetch,
+};
