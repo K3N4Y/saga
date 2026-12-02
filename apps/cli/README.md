@@ -4,16 +4,16 @@
 
 ## Commands
 
-| Command | Description |
-| --- | --- |
-| `saga auth login` | Sign in and get a CLI token. |
-| `saga auth logout` | Delete the stored credentials. |
-| `saga auth refresh` | Refresh the CLI token. |
-| `saga auth status` | Show the signed-in account and the authentication status. |
-| `saga repo clone` | Clone a repository. |
-| `saga repo create` | Create a repository. |
-| `saga repo delete` | Delete a repository. |
-| `saga repo list` | List your repositories and the repositories of your organizations. |
+| Command             | Description                                                        |
+| ------------------- | ------------------------------------------------------------------ |
+| `saga auth login`   | Sign in and get a CLI token.                                       |
+| `saga auth logout`  | Delete the stored credentials.                                     |
+| `saga auth refresh` | Refresh the CLI token.                                             |
+| `saga auth status`  | Show the signed-in account and the authentication status.          |
+| `saga repo clone`   | Clone a repository.                                                |
+| `saga repo create`  | Create a repository.                                               |
+| `saga repo delete`  | Delete a repository.                                               |
+| `saga repo list`    | List your repositories and the repositories of your organizations. |
 
 ## Authentication
 
@@ -81,11 +81,11 @@ To create the repository in one of your organizations, put the organization name
 saga repo create my-org/ghostty
 ```
 
-| Flag | Default | Description |
-| --- | --- | --- |
-| `--public` | | Make the repository public. Pass this flag or `--private`. |
-| `--private` | | Make the repository private. Pass this flag or `--public`. |
-| `--source <path>` | `.` | Directory to create the repository from. |
+| Flag              | Default | Description                                                |
+| ----------------- | ------- | ---------------------------------------------------------- |
+| `--public`        |         | Make the repository public. Pass this flag or `--private`. |
+| `--private`       |         | Make the repository private. Pass this flag or `--public`. |
+| `--source <path>` | `.`     | Directory to create the repository from.                   |
 
 ### `saga repo delete`
 
