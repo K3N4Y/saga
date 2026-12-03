@@ -1,0 +1,17 @@
+/target/
+**/target/
+
+.env
+.env.*
+!.env.example
+
+.idea/
+.vscode/
+*.iml
+*.swp
+*~
+
+.DS_Store
+Thumbs.db
+
+*.log
