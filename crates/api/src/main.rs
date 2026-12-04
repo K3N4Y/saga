@@ -10,6 +10,8 @@ use tracing_subscriber::util::SubscriberInitExt;
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn Error + Send + Sync>> {
+    dotenv::dotenv().ok();
+
     tracing_subscriber::registry().init();
 
     let pool = match create_pool().await {
