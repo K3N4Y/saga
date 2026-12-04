@@ -1,8 +1,11 @@
 use axum::Router;
 use axum::routing::get;
 
-pub fn create_router() -> Router {
+use crate::interface::handlers::healthz_handler;
+use crate::interface::state::AppState;
+
+pub fn create_router(state: AppState) -> Router {
     Router::new()
-        .route("/healthz", get(|| async { "Healthy!" }))
-        .with_state()
+        .route("/healthz", get(healthz_handler::healthz))
+        .with_state(state)
 }
