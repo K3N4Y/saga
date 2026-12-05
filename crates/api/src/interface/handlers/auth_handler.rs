@@ -1,13 +1,11 @@
-use axum::{Json, extract::State, http::StatusCode};
+use axum::{Extension, Json, extract::State, http::StatusCode};
 use tower_sessions::Session;
 
 use crate::{
     domain::dto::auth::{LoginInfo, LoginRequest},
     error::AppError,
-    interface::state::AppState,
+    interface::{middleware::auth::USER_INFO_KEY, state::AppState},
 };
-
-const USER_INFO_KEY: &str = "user_info";
 
 pub async fn login(
     State(state): State<AppState>,
@@ -22,16 +20,13 @@ pub async fn login(
     Ok(Json(info))
 }
 
+// ponytail: session-only, no service; add AuthService methods when logout/me touch the DB
 pub async fn logout(session: Session) -> Result<StatusCode, AppError> {
     session.flush().await?;
 
     Ok(StatusCode::NO_CONTENT)
 }
 
-pub async fn me(session: Session) -> Result<Json<LoginInfo>, AppError> {
-    session
-        .get::<LoginInfo>(USER_INFO_KEY)
-        .await?
-        .map(Json)
-        .ok_or_else(|| AppError::Authentication("not authenticated".into()))
+pub async fn me(Extension(user): Extension<LoginInfo>) -> Json<LoginInfo> {
+    Json(user)
 }
