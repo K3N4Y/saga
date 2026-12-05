@@ -20,7 +20,6 @@ pub async fn login(
     Ok(Json(info))
 }
 
-// ponytail: session-only, no service; add AuthService methods when logout/me touch the DB
 pub async fn logout(session: Session) -> Result<StatusCode, AppError> {
     session.flush().await?;
 

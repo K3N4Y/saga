@@ -5,7 +5,6 @@ use crate::{domain::dto::auth::LoginInfo, error::AppError};
 
 pub const USER_INFO_KEY: &str = "user_info";
 
-/// Rejects with 401 unless the session holds a user; exposes it as `Extension<LoginInfo>`.
 pub async fn require_auth(
     session: Session,
     mut req: Request,
