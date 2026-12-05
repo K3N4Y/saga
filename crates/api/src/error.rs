@@ -13,6 +13,10 @@ pub struct ErrorDetail {
 pub enum AppError {
     #[error("database error: {0}")]
     Database(String),
+    #[error("authentication error: {0}")]
+    Authentication(String),
+    #[error("session error: {0}")]
+    Session(#[from] tower_sessions::session::Error),
 }
 
 impl IntoResponse for AppError {
@@ -20,8 +24,18 @@ impl IntoResponse for AppError {
         let (status, code, message) = match self {
             AppError::Database(msg) => (
                 StatusCode::INTERNAL_SERVER_ERROR,
-                String::from("99"),
-                String::from("internal database error"),
+                String::from("database error"),
+                msg,
+            ),
+            AppError::Authentication(msg) => (
+                StatusCode::UNAUTHORIZED,
+                String::from("authentication error"),
+                msg,
+            ),
+            AppError::Session(e) => (
+                StatusCode::INTERNAL_SERVER_ERROR,
+                String::from("session error"),
+                e.to_string(),
             ),
         };
 
