@@ -24,4 +24,12 @@ impl UserRepository {
             .await?;
         Ok(user)
     }
+
+    pub async fn find_by_email(&self, email: &str) -> Result<Option<User>, AppError> {
+        let user = sqlx::query_as(include_str!("sql/user_repo_find_by_email.sql"))
+            .bind(email)
+            .fetch_optional(&self.pool)
+            .await?;
+        Ok(user)
+    }
 }
