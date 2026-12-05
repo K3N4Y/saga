@@ -13,13 +13,9 @@ use crate::interface::routes::create_router;
 use crate::interface::state::AppState;
 use std::error::Error;
 use std::time::Duration;
-use tower_sessions::CachingSessionStore;
 use tower_sessions::session_store::ExpiredDeletion;
-use tower_sessions_moka_store::MokaStore;
 use tower_sessions_sqlx_store::PostgresStore;
 use tracing_subscriber::util::SubscriberInitExt;
-
-const SESSION_CACHE_CAPACITY: u64 = 10_000;
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn Error + Send + Sync>> {
@@ -48,10 +44,7 @@ async fn main() -> Result<(), Box<dyn Error + Send + Sync>> {
             .clone()
             .continuously_delete_expired(Duration::from_secs(3600)),
     );
-    let session_store =
-        CachingSessionStore::new(MokaStore::new(Some(SESSION_CACHE_CAPACITY)), postgres_store);
-
-    let router = create_router(state, session_store);
+    let router = create_router(state, postgres_store);
 
     let listener = tokio::net::TcpListener::bind("localhost:8080").await?;
 

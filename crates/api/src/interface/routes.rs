@@ -3,11 +3,12 @@ use axum::middleware::from_fn;
 use axum::routing::{get, post};
 
 use crate::interface::handlers::{auth_handler, healthz_handler};
-use crate::interface::layers::{self, SessionStore};
+use crate::interface::layers;
 use crate::interface::middleware::auth::require_auth;
 use crate::interface::state::AppState;
+use tower_sessions_sqlx_store::PostgresStore;
 
-pub fn create_router(state: AppState, session_store: SessionStore) -> Router {
+pub fn create_router(state: AppState, session_store: PostgresStore) -> Router {
     let protected = Router::new()
         .route("/auth/me", get(auth_handler::me))
         .route_layer(from_fn(require_auth));
