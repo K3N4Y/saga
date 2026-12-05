@@ -4,9 +4,11 @@ pub mod error;
 pub mod infrastructure;
 pub mod interface;
 
+use crate::application::services::auth_service::AuthService;
 use crate::application::services::healthz_service::HealthzService;
 use crate::infrastructure::database::{create_pool, run_migrations};
 use crate::infrastructure::repositories::healthz_repo::HealthzRepository;
+use crate::infrastructure::repositories::user_repo::UserRepository;
 use crate::interface::routes::create_router;
 use crate::interface::state::AppState;
 use std::error::Error;
@@ -24,8 +26,13 @@ async fn main() -> Result<(), Box<dyn Error + Send + Sync>> {
     let healthz_repository = HealthzRepository::new(pool.clone());
     let healthz_service = HealthzService::new(healthz_repository);
 
+    let user_repositoy = UserRepository::new(pool.clone());
+
+    let auth_service = AuthService::new(user_repositoy);
+
     let state = AppState {
         healthz_service: healthz_service,
+        auth_service: auth_service,
     };
 
     let router = create_router(state);
