@@ -4,17 +4,24 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
-axum = { version = "0.8.9", features = ["macros"]}
-tokio = { version = "1.54.1", features = ["full"]}
+axum = { version = "0.8.9", features = ["macros"] }
+tokio = { version = "1.54.1", features = ["full"] }
 
-sqlx = { version = "0.9.1", features = ["runtime-tokio", "postgres", "macros", "uuid", "chrono", "migrate"]}
+sqlx = { version = "0.9.1", features = [
+  "runtime-tokio",
+  "postgres",
+  "macros",
+  "uuid",
+  "chrono",
+  "migrate",
+] }
 
-serde = {version = "1.0.229", features = ["derive"]}
+serde = { version = "1.0.229", features = ["derive"] }
 
 dotenv = "0.15.0"
 
 tracing = "0.1.44"
-tracing-subscriber = { version = "0.3.23", }
+tracing-subscriber = { version = "0.3.23" }
 
 thiserror = "2.0.21"
 tower-sessions = "0.15.0"
