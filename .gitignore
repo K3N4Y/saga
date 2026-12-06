@@ -17,3 +17,6 @@ Thumbs.db
 *.log
 
 /learn/
+
+node_modules/
+dist/
