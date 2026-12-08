@@ -8,7 +8,7 @@ use uuid::Uuid;
 use crate::{
     domain::dto::{
         auth::LoginInfo,
-        repository::{CreateRepoRequest, RepositoryResponse},
+        repository::{CreateRepoRequest, RenameRepoRequest, RepositoryResponse},
     },
     error::AppError,
     interface::state::AppState,
@@ -41,4 +41,18 @@ pub async fn list(
     let repos = state.repository_service.list(user.id).await?;
 
     Ok(Json(repos.into_iter().map(Into::into).collect()))
+}
+
+pub async fn rename(
+    State(state): State<AppState>,
+    Extension(user): Extension<LoginInfo>,
+    Path(id): Path<Uuid>,
+    Json(payload): Json<RenameRepoRequest>,
+) -> Result<Json<RepositoryResponse>, AppError> {
+    let repo = state
+        .repository_service
+        .rename(user.id, id, payload)
+        .await?;
+
+    Ok(Json(repo.into()))
 }

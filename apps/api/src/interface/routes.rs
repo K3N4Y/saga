@@ -15,7 +15,10 @@ pub fn create_router(state: AppState, session_store: PostgresStore) -> Router {
             "/repos",
             get(repository_handler::list).post(repository_handler::create),
         )
-        .route("/repos/{id}", delete(repository_handler::delete))
+        .route(
+            "/repos/{id}",
+            delete(repository_handler::delete).patch(repository_handler::rename),
+        )
         .route_layer(from_fn(require_auth));
 
     let app = Router::new()

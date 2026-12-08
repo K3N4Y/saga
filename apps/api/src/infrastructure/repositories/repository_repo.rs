@@ -48,4 +48,20 @@ impl RepositoryRepository {
 
         Ok(repos)
     }
+
+    pub async fn rename_repo(
+        &self,
+        id: Uuid,
+        owner_id: Uuid,
+        name: &str,
+    ) -> Result<Option<Repository>, AppError> {
+        let repo = sqlx::query_as(include_str!("sql/repository_repo_rename.sql"))
+            .bind(id)
+            .bind(owner_id)
+            .bind(name)
+            .fetch_optional(&self.pool)
+            .await?;
+
+        Ok(repo)
+    }
 }

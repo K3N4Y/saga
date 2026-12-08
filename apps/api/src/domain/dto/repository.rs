@@ -9,6 +9,11 @@ pub struct CreateRepoRequest {
     pub name: String,
 }
 
+#[derive(Deserialize)]
+pub struct RenameRepoRequest {
+    pub name: String,
+}
+
 #[derive(Serialize)]
 pub struct RepositoryResponse {
     pub id: Uuid,
