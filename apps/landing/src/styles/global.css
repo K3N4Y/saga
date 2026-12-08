@@ -1,1 +1,6 @@
 @import "tailwindcss";
+
+@theme {
+  --color-paper: #faf8f3;
+  --color-ink: #1f1f1f;
+}

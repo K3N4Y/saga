@@ -1,11 +1,9 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Counter from '../components/Counter.tsx';
+import Topbar from '../components/Topbar.astro';
 ---
 
 <Layout title="Saga">
-  <main class="flex min-h-screen flex-col items-center justify-center gap-6 p-4">
-    <h1 class="text-4xl font-bold tracking-tight">Saga</h1>
-    <Counter client:load />
-  </main>
+  <Topbar />
+  <main class="min-h-screen"></main>
 </Layout>
