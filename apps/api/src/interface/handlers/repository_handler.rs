@@ -33,3 +33,12 @@ pub async fn delete(
 
     Ok(StatusCode::NO_CONTENT)
 }
+
+pub async fn list(
+    State(state): State<AppState>,
+    Extension(user): Extension<LoginInfo>,
+) -> Result<Json<Vec<RepositoryResponse>>, AppError> {
+    let repos = state.repository_service.list(user.id).await?;
+
+    Ok(Json(repos.into_iter().map(Into::into).collect()))
+}

@@ -43,4 +43,8 @@ impl RepositoryService {
             Err(AppError::NotFound("repository not found".into()))
         }
     }
+
+    pub async fn list(&self, owner_id: Uuid) -> Result<Vec<Repository>, AppError> {
+        self.repo.list_by_owner(owner_id).await
+    }
 }

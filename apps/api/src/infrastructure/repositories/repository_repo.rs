@@ -40,7 +40,12 @@ impl RepositoryRepository {
         Ok(result.rows_affected() > 0)
     }
 
-    pub async fn list_repo() -> Vec<Repository> {
-        todo!()
+    pub async fn list_by_owner(&self, owner_id: Uuid) -> Result<Vec<Repository>, AppError> {
+        let repos = sqlx::query_as(include_str!("sql/repository_repo_list_by_owner.sql"))
+            .bind(owner_id)
+            .fetch_all(&self.pool)
+            .await?;
+
+        Ok(repos)
     }
 }

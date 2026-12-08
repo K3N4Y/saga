@@ -11,7 +11,10 @@ use tower_sessions_sqlx_store::PostgresStore;
 pub fn create_router(state: AppState, session_store: PostgresStore) -> Router {
     let protected = Router::new()
         .route("/auth/me", get(auth_handler::me))
-        .route("/repos", post(repository_handler::create))
+        .route(
+            "/repos",
+            get(repository_handler::list).post(repository_handler::create),
+        )
         .route("/repos/{id}", delete(repository_handler::delete))
         .route_layer(from_fn(require_auth));
 
