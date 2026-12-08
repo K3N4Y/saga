@@ -17,6 +17,10 @@ pub enum AppError {
     Authentication(String),
     #[error("session error: {0}")]
     Session(#[from] tower_sessions::session::Error),
+    #[error("validation error: {0}")]
+    Validation(String),
+    #[error("conflict: {0}")]
+    Conflict(String),
 }
 
 impl IntoResponse for AppError {
@@ -43,6 +47,12 @@ impl IntoResponse for AppError {
                     String::from("internal server error"),
                 )
             }
+            AppError::Validation(msg) => (
+                StatusCode::BAD_REQUEST,
+                String::from("validation error"),
+                msg,
+            ),
+            AppError::Conflict(msg) => (StatusCode::CONFLICT, String::from("conflict"), msg),
         };
 
         let body = ErrorDetail {
@@ -57,6 +67,9 @@ impl IntoResponse for AppError {
 impl From<sqlx::Error> for AppError {
     fn from(value: Error) -> Self {
         match value {
+            Error::Database(db) if db.is_unique_violation() => {
+                AppError::Conflict("resource already exists".into())
+            }
             _ => AppError::Database(value.to_string()),
         }
     }

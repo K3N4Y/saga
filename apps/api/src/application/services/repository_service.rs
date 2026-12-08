@@ -1,0 +1,38 @@
+use uuid::Uuid;
+
+use crate::{
+    domain::{dto::repository::CreateRepoRequest, entities::repository::Repository},
+    error::AppError,
+    infrastructure::repositories::repository_repo::RepositoryRepository,
+};
+
+#[derive(Clone)]
+pub struct RepositoryService {
+    repo: RepositoryRepository,
+}
+
+impl RepositoryService {
+    pub fn new(repo: RepositoryRepository) -> Self {
+        Self { repo }
+    }
+
+    pub async fn create(
+        &self,
+        owner_id: Uuid,
+        req: CreateRepoRequest,
+    ) -> Result<Repository, AppError> {
+        let name = req.name.trim();
+        if name.is_empty() {
+            return Err(AppError::Validation("repository name is required".into()));
+        }
+
+        self.repo
+            .create_repo(
+                owner_id,
+                CreateRepoRequest {
+                    name: name.to_owned(),
+                },
+            )
+            .await
+    }
+}

@@ -6,8 +6,10 @@ pub mod interface;
 
 use crate::application::services::auth_service::AuthService;
 use crate::application::services::healthz_service::HealthzService;
+use crate::application::services::repository_service::RepositoryService;
 use crate::infrastructure::database::{create_pool, run_migrations};
 use crate::infrastructure::repositories::healthz_repo::HealthzRepository;
+use crate::infrastructure::repositories::repository_repo::RepositoryRepository;
 use crate::infrastructure::repositories::user_repo::UserRepository;
 use crate::interface::routes::create_router;
 use crate::interface::state::AppState;
@@ -33,9 +35,12 @@ async fn main() -> Result<(), Box<dyn Error + Send + Sync>> {
 
     let auth_service = AuthService::new(user_repositoy);
 
+    let repository_service = RepositoryService::new(RepositoryRepository::new(pool.clone()));
+
     let state = AppState {
         healthz_service: healthz_service,
         auth_service: auth_service,
+        repository_service,
     };
 
     let postgres_store = PostgresStore::new(pool.clone());
