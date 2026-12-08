@@ -35,4 +35,12 @@ impl RepositoryService {
             )
             .await
     }
+
+    pub async fn delete(&self, owner_id: Uuid, id: Uuid) -> Result<(), AppError> {
+        if self.repo.delete_repo(id, owner_id).await? {
+            Ok(())
+        } else {
+            Err(AppError::NotFound("repository not found".into()))
+        }
+    }
 }

@@ -1,6 +1,6 @@
 use axum::Router;
 use axum::middleware::from_fn;
-use axum::routing::{get, post};
+use axum::routing::{delete, get, post};
 
 use crate::interface::handlers::{auth_handler, healthz_handler, repository_handler};
 use crate::interface::layers;
@@ -12,6 +12,7 @@ pub fn create_router(state: AppState, session_store: PostgresStore) -> Router {
     let protected = Router::new()
         .route("/auth/me", get(auth_handler::me))
         .route("/repos", post(repository_handler::create))
+        .route("/repos/{id}", delete(repository_handler::delete))
         .route_layer(from_fn(require_auth));
 
     let app = Router::new()

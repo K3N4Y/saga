@@ -21,6 +21,8 @@ pub enum AppError {
     Validation(String),
     #[error("conflict: {0}")]
     Conflict(String),
+    #[error("not found: {0}")]
+    NotFound(String),
 }
 
 impl IntoResponse for AppError {
@@ -53,6 +55,7 @@ impl IntoResponse for AppError {
                 msg,
             ),
             AppError::Conflict(msg) => (StatusCode::CONFLICT, String::from("conflict"), msg),
+            AppError::NotFound(msg) => (StatusCode::NOT_FOUND, String::from("not found"), msg),
         };
 
         let body = ErrorDetail {

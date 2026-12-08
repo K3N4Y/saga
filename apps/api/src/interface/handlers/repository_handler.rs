@@ -1,4 +1,9 @@
-use axum::{Extension, Json, extract::State, http::StatusCode};
+use axum::{
+    Extension, Json,
+    extract::{Path, State},
+    http::StatusCode,
+};
+use uuid::Uuid;
 
 use crate::{
     domain::dto::{
@@ -17,4 +22,14 @@ pub async fn create(
     let repo = state.repository_service.create(user.id, payload).await?;
 
     Ok((StatusCode::CREATED, Json(repo.into())))
+}
+
+pub async fn delete(
+    State(state): State<AppState>,
+    Extension(user): Extension<LoginInfo>,
+    Path(id): Path<Uuid>,
+) -> Result<StatusCode, AppError> {
+    state.repository_service.delete(user.id, id).await?;
+
+    Ok(StatusCode::NO_CONTENT)
 }
