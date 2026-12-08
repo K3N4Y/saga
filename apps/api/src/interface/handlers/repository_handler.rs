@@ -3,7 +3,6 @@ use axum::{
     extract::{Path, State},
     http::StatusCode,
 };
-use uuid::Uuid;
 
 use crate::{
     domain::dto::{
@@ -27,9 +26,12 @@ pub async fn create(
 pub async fn delete(
     State(state): State<AppState>,
     Extension(user): Extension<LoginInfo>,
-    Path(id): Path<Uuid>,
+    Path((owner, name)): Path<(String, String)>,
 ) -> Result<StatusCode, AppError> {
-    state.repository_service.delete(user.id, id).await?;
+    state
+        .repository_service
+        .delete(user.id, &owner, &name)
+        .await?;
 
     Ok(StatusCode::NO_CONTENT)
 }

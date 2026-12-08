@@ -30,10 +30,16 @@ impl RepositoryRepository {
         Ok(repo)
     }
 
-    pub async fn delete_repo(&self, id: Uuid, owner_id: Uuid) -> Result<bool, AppError> {
+    pub async fn delete_repo(
+        &self,
+        owner: &str,
+        name: &str,
+        requester_id: Uuid,
+    ) -> Result<bool, AppError> {
         let result = sqlx::query(include_str!("sql/repository_repo_delete.sql"))
-            .bind(id)
-            .bind(owner_id)
+            .bind(owner)
+            .bind(name)
+            .bind(requester_id)
             .execute(&self.pool)
             .await?;
 
