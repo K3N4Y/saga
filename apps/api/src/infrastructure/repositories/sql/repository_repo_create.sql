@@ -1,3 +1,3 @@
-INSERT INTO repositories (name, owner_id)
-VALUES ($1, $2)
-RETURNING id, name, owner_id, created_at
+INSERT INTO repositories (name, visibility, owner_id)
+VALUES ($1, $2, $3)
+RETURNING id, name, visibility, owner_id, created_at

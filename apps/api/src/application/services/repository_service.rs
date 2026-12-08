@@ -31,6 +31,7 @@ impl RepositoryService {
                 owner_id,
                 CreateRepoRequest {
                     name: name.to_owned(),
+                    visibility: req.visibility,
                 },
             )
             .await

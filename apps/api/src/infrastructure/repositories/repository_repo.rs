@@ -23,6 +23,7 @@ impl RepositoryRepository {
     ) -> Result<Repository, AppError> {
         let repo = sqlx::query_as(include_str!("sql/repository_repo_create.sql"))
             .bind(req.name)
+            .bind(req.visibility)
             .bind(owner_id)
             .fetch_one(&self.pool)
             .await?;
