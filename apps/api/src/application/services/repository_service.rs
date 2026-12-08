@@ -18,7 +18,7 @@ impl RepositoryService {
 
     pub async fn create(
         &self,
-        owner_id: Uuid,
+        requester_id: Uuid,
         req: CreateRepoRequest,
     ) -> Result<Repository, AppError> {
         let name = req.name.trim();
@@ -26,14 +26,15 @@ impl RepositoryService {
             return Err(AppError::Validation("repository name is required".into()));
         }
 
+        let organization = req.organization.as_deref().map(str::trim);
+        if organization.is_some_and(str::is_empty) {
+            return Err(AppError::Validation("organization name is required".into()));
+        }
+
         self.repo
-            .create_repo(
-                owner_id,
-                CreateRepoRequest {
-                    name: name.to_owned(),
-                },
-            )
-            .await
+            .create_repo(requester_id, organization, name)
+            .await?
+            .ok_or_else(|| AppError::NotFound("organization not found".into()))
     }
 
     pub async fn delete(
@@ -49,7 +50,7 @@ impl RepositoryService {
         }
     }
 
-    pub async fn list(&self, owner_id: Uuid) -> Result<Vec<Repository>, AppError> {
-        self.repo.list_by_owner(owner_id).await
+    pub async fn list(&self, user_id: Uuid) -> Result<Vec<Repository>, AppError> {
+        self.repo.list_visible(user_id).await
     }
 }
