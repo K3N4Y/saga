@@ -1,0 +1,3 @@
+INSERT INTO trees (repo_id, id)
+VALUES ($1, $2)
+ON CONFLICT DO NOTHING
