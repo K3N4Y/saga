@@ -4,7 +4,8 @@
   "private": true,
   "type": "module",
   "exports": {
-    "./sidebar": "./src/sidebar.tsx"
+    "./sidebar": "./src/sidebar.tsx",
+    "./sidebar-toolbar": "./src/sidebar-toolbar.tsx"
   },
   "scripts": {
     "typecheck": "tsc -b"
