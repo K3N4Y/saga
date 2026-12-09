@@ -8,7 +8,7 @@ export function Sidebar({ children }: { children?: ReactNode }) {
     <div className="relative h-full shrink-0">
       <button
         type="button"
-        aria-label={open ? "Cerrar barra lateral" : "Abrir barra lateral"}
+        aria-label={open ? "Close sidebar" : "Open sidebar"}
         aria-expanded={open}
         onClick={() => setOpen(!open)}
         className="absolute top-3 left-3 z-10 rounded-md p-1.5 text-ink/60 transition-colors hover:bg-ink/5 hover:text-ink"
