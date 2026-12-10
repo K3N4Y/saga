@@ -5,7 +5,8 @@
   "type": "module",
   "exports": {
     "./sidebar": "./src/sidebar.tsx",
-    "./sidebar-toolbar": "./src/sidebar-toolbar.tsx"
+    "./sidebar-toolbar": "./src/sidebar-toolbar.tsx",
+    "./sidebar-card": "./src/sidebar-card.tsx"
   },
   "scripts": {
     "typecheck": "tsc -b"
