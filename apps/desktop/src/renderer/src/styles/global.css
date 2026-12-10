@@ -2,6 +2,7 @@
 @source "../../../../../../packages/ui/src";
 
 @theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
   --color-paper: #faf8f3;
   --color-paper-shade: #eceae5;
   --color-ink: #1f1f1f;
