@@ -1,3 +1,4 @@
+import { Claude } from "@lobehub/icons";
 import { CheckIcon, ClockIcon } from "@phosphor-icons/react";
 
 export function SidebarCard({ project, title }: { project: string; title: string }) {
@@ -20,7 +21,10 @@ export function SidebarCard({ project, title }: { project: string; title: string
           Settle
         </button>
       </div>
-      <p className="truncate text-sm font-medium text-ink">{title}</p>
+      <div className="flex items-center gap-3">
+        <p className="min-w-0 flex-1 truncate text-sm font-medium text-ink">{title}</p>
+        <Claude.Color size={16} />
+      </div>
     </div>
   );
 }

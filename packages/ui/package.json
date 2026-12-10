@@ -20,6 +20,7 @@
     "typescript": "^7.0.2"
   },
   "dependencies": {
+    "@lobehub/icons": "^6.21.0",
     "@phosphor-icons/react": "^2.1.10"
   }
 }
