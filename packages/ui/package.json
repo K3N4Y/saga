@@ -6,7 +6,8 @@
   "exports": {
     "./sidebar": "./src/sidebar.tsx",
     "./sidebar-toolbar": "./src/sidebar-toolbar.tsx",
-    "./sidebar-card": "./src/sidebar-card.tsx"
+    "./sidebar-card": "./src/sidebar-card.tsx",
+    "./topbar": "./src/topbar.tsx"
   },
   "scripts": {
     "typecheck": "tsc -b"

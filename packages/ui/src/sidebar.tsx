@@ -5,7 +5,7 @@ export function Sidebar({ children }: { children?: ReactNode }) {
   const [open, setOpen] = useState(true);
 
   return (
-    <div className="relative h-full shrink-0">
+    <div data-open={open} className="peer relative h-full shrink-0">
       <button
         type="button"
         aria-label={open ? "Close sidebar" : "Open sidebar"}
