@@ -8,7 +8,8 @@
     "./sidebar-toolbar": "./src/sidebar-toolbar.tsx",
     "./sidebar-card": "./src/sidebar-card.tsx",
     "./topbar": "./src/topbar.tsx",
-    "./project-logo": "./src/project-logo.tsx"
+    "./project-logo": "./src/project-logo.tsx",
+    "./thread-composer": "./src/thread-composer.tsx"
   },
   "scripts": {
     "typecheck": "tsc -b"
