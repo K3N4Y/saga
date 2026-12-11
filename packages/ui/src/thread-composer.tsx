@@ -1,10 +1,5 @@
-import { Claude } from "@lobehub/icons";
-import {
-  ArrowsOutSimpleIcon,
-  CaretDownIcon,
-  CaretUpIcon,
-  GitBranchIcon,
-} from "@phosphor-icons/react";
+import { ArrowsOutSimpleIcon, CaretDownIcon, GitBranchIcon } from "@phosphor-icons/react";
+import { ModelPicker } from "./model-picker";
 import { ProjectLogo } from "./project-logo";
 
 export function ThreadComposer({ project, branch }: { project: string; branch: string }) {
@@ -41,14 +36,7 @@ export function ThreadComposer({ project, branch }: { project: string; branch: s
         <button type="button" className="transition-colors hover:text-ink">
           Auto review
         </button>
-        <button
-          type="button"
-          className="flex items-center gap-1.5 transition-colors hover:text-ink"
-        >
-          <Claude.Color size={14} />
-          Claude · Opus 5.5 · High
-          <CaretUpIcon size={10} />
-        </button>
+        <ModelPicker />
       </footer>
     </div>
   );

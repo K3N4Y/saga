@@ -9,7 +9,8 @@
     "./sidebar-card": "./src/sidebar-card.tsx",
     "./topbar": "./src/topbar.tsx",
     "./project-logo": "./src/project-logo.tsx",
-    "./thread-composer": "./src/thread-composer.tsx"
+    "./thread-composer": "./src/thread-composer.tsx",
+    "./thread-reply": "./src/thread-reply.tsx"
   },
   "scripts": {
     "typecheck": "tsc -b"

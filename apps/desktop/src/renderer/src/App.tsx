@@ -2,6 +2,7 @@ import { Sidebar } from "@saga/ui/sidebar";
 import { SidebarCard } from "@saga/ui/sidebar-card";
 import { SidebarToolbar } from "@saga/ui/sidebar-toolbar";
 import { ThreadComposer } from "@saga/ui/thread-composer";
+import { ThreadReply } from "@saga/ui/thread-reply";
 import { Topbar } from "@saga/ui/topbar";
 import { useState } from "react";
 
@@ -50,7 +51,14 @@ export function App() {
       </Sidebar>
       <main className="flex min-w-0 flex-1 flex-col peer-data-[open=false]:pl-10">
         <Topbar project={selected.project} title={drafting ? "New thread" : selected.title} />
-        {drafting && <ThreadComposer project={selected.project} branch="main" />}
+        {drafting ? (
+          <ThreadComposer project={selected.project} branch="main" />
+        ) : (
+          <>
+            <div className="flex-1" />
+            <ThreadReply />
+          </>
+        )}
       </main>
     </div>
   );
