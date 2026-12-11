@@ -2,21 +2,43 @@ import { Sidebar } from "@saga/ui/sidebar";
 import { SidebarCard } from "@saga/ui/sidebar-card";
 import { SidebarToolbar } from "@saga/ui/sidebar-toolbar";
 import { Topbar } from "@saga/ui/topbar";
+import { useState } from "react";
 
-const project = "Saga";
-const title = "How is the new design going?";
+type Thread = { id: string; project: string; title: string };
+
+const threads: ReadonlyArray<Thread> = [
+  { id: "saga-design", project: "Saga", title: "How is the new design going?" },
+  { id: "atlas-auth", project: "Atlas", title: "Fix flaky auth tests in CI" },
+];
 
 export function App() {
+  const [selectedId, setSelectedId] = useState(threads[0]!.id);
+  const [drafting, setDrafting] = useState(false);
+  const selected = threads.find((thread) => thread.id === selectedId)!;
+
+  function select(id: string) {
+    setSelectedId(id);
+    setDrafting(false);
+  }
+
   return (
     <div className="flex h-screen bg-paper text-ink antialiased">
       <Sidebar>
-        <SidebarToolbar />
-        <div className="px-3 pt-3">
-          <SidebarCard project={project} title={title} />
+        <SidebarToolbar onNewThread={() => setDrafting(true)} />
+        <div className="flex flex-col gap-1 overflow-y-auto px-3 pt-3">
+          {threads.map((thread) => (
+            <SidebarCard
+              key={thread.id}
+              project={thread.project}
+              title={thread.title}
+              selected={!drafting && thread.id === selectedId}
+              onSelect={() => select(thread.id)}
+            />
+          ))}
         </div>
       </Sidebar>
       <main className="flex min-w-0 flex-1 flex-col peer-data-[open=false]:pl-10">
-        <Topbar project={project} title={title} />
+        <Topbar project={selected.project} title={drafting ? "New thread" : selected.title} />
       </main>
     </div>
   );

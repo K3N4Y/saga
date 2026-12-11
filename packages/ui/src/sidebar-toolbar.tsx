@@ -5,12 +5,12 @@ import {
   type Icon,
 } from "@phosphor-icons/react";
 
-const actions: ReadonlyArray<{ label: string; icon: Icon }> = [
-  { label: "New folder", icon: FolderIcon },
-  { label: "New", icon: NotePencilIcon },
-];
+export function SidebarToolbar({ onNewThread }: { onNewThread: () => void }) {
+  const actions: ReadonlyArray<{ label: string; icon: Icon; onClick?: () => void }> = [
+    { label: "New folder", icon: FolderIcon },
+    { label: "New thread", icon: NotePencilIcon, onClick: onNewThread },
+  ];
 
-export function SidebarToolbar() {
   return (
     <div className="flex items-center gap-1 px-3 pt-14">
       <label className="flex h-8 min-w-0 flex-1 items-center gap-2 rounded-lg bg-ink/5 px-2.5 text-ink/60 shadow-xs">
@@ -21,11 +21,12 @@ export function SidebarToolbar() {
           className="min-w-0 flex-1 bg-transparent text-sm text-ink outline-none placeholder:text-ink/50"
         />
       </label>
-      {actions.map(({ label, icon: ActionIcon }) => (
+      {actions.map(({ label, icon: ActionIcon, onClick }) => (
         <button
           key={label}
           type="button"
           aria-label={label}
+          onClick={onClick}
           className="rounded-md p-1.5 text-ink/60 transition-colors hover:bg-ink/5 hover:text-ink"
         >
           <ActionIcon size={18} />
