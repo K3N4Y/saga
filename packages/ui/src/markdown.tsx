@@ -5,6 +5,8 @@ import ReactMarkdown, {
   type ExtraProps,
 } from "react-markdown";
 import remarkGfm from "remark-gfm";
+import { CodeBlock } from "./code-block";
+import { rehypeNumericColumns } from "./rehype-numeric-columns";
 
 type Tag = keyof JSX.IntrinsicElements;
 type MarkdownProps<T extends Tag> = JSX.IntrinsicElements[T] & ExtraProps;
@@ -51,19 +53,34 @@ const components: Components = {
   blockquote: styled("blockquote", "my-3 border-l-2 border-ink/15 pl-4 text-ink/65"),
   hr: styled("hr", "my-6 border-ink/10"),
   code: styled("code", "rounded-md bg-ink/6 px-1.5 py-0.5 font-mono text-[0.85em] text-ink/90"),
-  pre: styled(
-    "pre",
-    "my-4 overflow-x-auto rounded-xl border border-ink/10 bg-paper-shade/50 px-4 py-3 font-mono text-[13px] leading-relaxed [&>code]:bg-transparent [&>code]:p-0 [&>code]:text-[1em]",
-  ),
+  pre: ({ node }) => {
+    const code = node?.children[0];
+    if (code?.type !== "element") return null;
+    const classes = code.properties["className"];
+    const lang = Array.isArray(classes)
+      ? classes
+          .map(String)
+          .find((name) => name.startsWith("language-"))
+          ?.slice("language-".length)
+      : undefined;
+    const text = code.children
+      .map((child) => (child.type === "text" ? child.value : ""))
+      .join("")
+      .replace(/\n$/, "");
+    return <CodeBlock code={text} lang={lang} />;
+  },
   table: (props) => (
-    <div className="my-4 overflow-x-auto rounded-xl border border-ink/10">
-      <table {...withoutNode<"table">(props)} className="w-full border-collapse text-sm" />
+    <div className="my-4 overflow-x-auto rounded-xl border border-ink/15">
+      <table
+        {...withoutNode<"table">(props)}
+        className="w-full border-collapse text-sm tabular-nums"
+      />
     </div>
   ),
-  thead: styled("thead", "bg-paper-shade/50"),
-  tr: styled("tr", "border-b border-ink/10 last:border-b-0"),
-  th: styled("th", "px-3 py-2 text-left font-semibold"),
-  td: styled("td", "px-3 py-2"),
+  thead: styled("thead", "border-b border-ink/15 bg-paper-shade"),
+  tr: styled("tr", "border-b border-ink/15 last:border-b-0"),
+  th: styled("th", "border-r border-ink/15 px-4 py-3 text-left font-medium last:border-r-0"),
+  td: styled("td", "border-r border-ink/15 px-4 py-3 last:border-r-0"),
   img: styled("img", "my-4 max-w-full rounded-xl"),
 };
 
@@ -72,6 +89,7 @@ export function Markdown({ children }: { children: string }) {
     <div className="text-[15px] leading-7 text-ink">
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
+        rehypePlugins={[rehypeNumericColumns]}
         components={components}
         urlTransform={(url) => (url.startsWith("data:image/") ? url : defaultUrlTransform(url))}
       >

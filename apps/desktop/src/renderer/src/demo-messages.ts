@@ -47,17 +47,59 @@ export function greet(name: string): string {
 }
 \`\`\`
 
+\`\`\`tsx
+export function Counter() {
+  const [count, setCount] = useState(0);
+
+  return <button onClick={() => setCount(count + 1)}>Clicked {count} times</button>;
+}
+\`\`\`
+
+\`\`\`rust
+fn main() {
+    let names = vec!["saga", "atlas"];
+    for name in &names {
+        println!("Hello, {name}!");
+    }
+}
+\`\`\`
+
+\`\`\`python
+def fib(n: int) -> int:
+    return n if n < 2 else fib(n - 1) + fib(n - 2)
+\`\`\`
+
+\`\`\`json
+{ "name": "saga", "private": true, "workspaces": ["apps/*"] }
+\`\`\`
+
+\`\`\`diff
+- const theme = "dark";
++ const theme = "github-light";
+\`\`\`
+
 \`\`\`bash
 bun install && bun run dev
 \`\`\`
 
+\`\`\`
+Plain block without a language
+\`\`\`
+
 ## Table
 
-| Command | Description | Time |
-| :------ | :---------: | ---: |
-| \`dev\` | Start the dev server | 1.2s |
-| \`build\` | Production build | 14.8s |
-| \`typecheck\` | Run \`tsc -b\` | 3.4s |
+| Company | Revenue ($B) | Revenue growth (%) | Operating margin (%) | Margin change (bps) |
+| --- | --- | --- | --- | --- |
+| Visa Inc. | 40.00 | 11.30 | 60.00 | −569 |
+| Mastercard Inc. | 32.79 | 16.42 | 57.63 | +231 |
+| American Express | 72.20 | 9.50 | n.m. | n.m. |
+| PayPal Holdings | 33.17 | 4.32 | 18.28 | +154 |
+
+| Command | Description | Time (s) |
+| :------ | :---------: | -------: |
+| \`dev\` | Start the dev server | 1.20 |
+| \`build\` | Production build | 14.80 |
+| \`typecheck\` | Run \`tsc -b\` | 3.40 |
 
 ## Image
 
