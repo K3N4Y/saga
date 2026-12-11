@@ -11,9 +11,12 @@ const threads: ReadonlyArray<Thread> = [
   { id: "atlas-auth", project: "Atlas", title: "Fix flaky auth tests in CI" },
 ];
 
+const projects = [...new Set(threads.map((thread) => thread.project))];
+
 export function App() {
   const [selectedId, setSelectedId] = useState(threads[0]!.id);
   const [drafting, setDrafting] = useState(false);
+  const [projectFilter, setProjectFilter] = useState<string | null>(null);
   const selected = threads.find((thread) => thread.id === selectedId)!;
 
   function select(id: string) {
@@ -24,21 +27,34 @@ export function App() {
   return (
     <div className="flex h-screen bg-paper text-ink antialiased">
       <Sidebar>
-        <SidebarToolbar onNewThread={() => setDrafting(true)} />
+        <SidebarToolbar
+          projects={projects}
+          projectFilter={projectFilter}
+          onProjectFilterChange={setProjectFilter}
+          onNewThread={() => setDrafting(true)}
+        />
         <div className="flex flex-col gap-1 overflow-y-auto px-3 pt-3">
-          {threads.map((thread) => (
-            <SidebarCard
-              key={thread.id}
-              project={thread.project}
-              title={thread.title}
-              selected={!drafting && thread.id === selectedId}
-              onSelect={() => select(thread.id)}
-            />
-          ))}
+          {threads
+            .filter(
+              (thread) =>
+                projectFilter === null || thread.project === projectFilter,
+            )
+            .map((thread) => (
+              <SidebarCard
+                key={thread.id}
+                project={thread.project}
+                title={thread.title}
+                selected={!drafting && thread.id === selectedId}
+                onSelect={() => select(thread.id)}
+              />
+            ))}
         </div>
       </Sidebar>
       <main className="flex min-w-0 flex-1 flex-col peer-data-[open=false]:pl-10">
-        <Topbar project={selected.project} title={drafting ? "New thread" : selected.title} />
+        <Topbar
+          project={selected.project}
+          title={drafting ? "New thread" : selected.title}
+        />
       </main>
     </div>
   );
