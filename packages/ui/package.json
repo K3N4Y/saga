@@ -10,21 +10,26 @@
     "./topbar": "./src/topbar.tsx",
     "./project-logo": "./src/project-logo.tsx",
     "./thread-composer": "./src/thread-composer.tsx",
-    "./thread-reply": "./src/thread-reply.tsx"
+    "./thread-reply": "./src/thread-reply.tsx",
+    "./thread-messages": "./src/thread-messages.tsx",
+    "./markdown": "./src/markdown.tsx",
+    "./user-message": "./src/user-message.tsx"
   },
   "scripts": {
     "typecheck": "tsc -b"
   },
-  "peerDependencies": {
-    "react": "^19.3.1"
+  "dependencies": {
+    "@lobehub/icons": "^6.21.0",
+    "@phosphor-icons/react": "^2.1.10",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1"
   },
   "devDependencies": {
     "@types/react": "^19.3.3",
     "react": "^19.3.1",
     "typescript": "^7.0.2"
   },
-  "dependencies": {
-    "@lobehub/icons": "^6.21.0",
-    "@phosphor-icons/react": "^2.1.10"
+  "peerDependencies": {
+    "react": "^19.3.1"
   }
 }

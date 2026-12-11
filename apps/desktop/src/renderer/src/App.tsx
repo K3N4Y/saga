@@ -2,15 +2,27 @@ import { Sidebar } from "@saga/ui/sidebar";
 import { SidebarCard } from "@saga/ui/sidebar-card";
 import { SidebarToolbar } from "@saga/ui/sidebar-toolbar";
 import { ThreadComposer } from "@saga/ui/thread-composer";
+import { ThreadMessages, type ThreadMessage } from "@saga/ui/thread-messages";
 import { ThreadReply } from "@saga/ui/thread-reply";
 import { Topbar } from "@saga/ui/topbar";
 import { useState } from "react";
+import { demoMessages } from "./demo-messages";
 
-type Thread = { id: string; project: string; title: string };
+type Thread = {
+  id: string;
+  project: string;
+  title: string;
+  messages: ReadonlyArray<ThreadMessage>;
+};
 
 const threads: ReadonlyArray<Thread> = [
-  { id: "saga-design", project: "Saga", title: "How is the new design going?" },
-  { id: "atlas-auth", project: "Atlas", title: "Fix flaky auth tests in CI" },
+  {
+    id: "saga-design",
+    project: "Saga",
+    title: "How is the new design going?",
+    messages: demoMessages,
+  },
+  { id: "atlas-auth", project: "Atlas", title: "Fix flaky auth tests in CI", messages: [] },
 ];
 
 const projects = [...new Set(threads.map((thread) => thread.project))];
@@ -55,7 +67,7 @@ export function App() {
           <ThreadComposer project={selected.project} branch="main" />
         ) : (
           <>
-            <div className="flex-1" />
+            <ThreadMessages messages={selected.messages} />
             <ThreadReply />
           </>
         )}

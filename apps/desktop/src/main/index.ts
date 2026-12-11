@@ -1,5 +1,5 @@
 import { join } from "node:path";
-import { BrowserWindow, app } from "electron";
+import { BrowserWindow, app, shell } from "electron";
 
 function createWindow(): void {
   const window = new BrowserWindow({
@@ -15,6 +15,10 @@ function createWindow(): void {
   });
 
   window.once("ready-to-show", () => window.show());
+  window.webContents.setWindowOpenHandler(({ url }) => {
+    if (/^https?:\/\//.test(url)) void shell.openExternal(url);
+    return { action: "deny" };
+  });
 
   const devServerUrl = process.env["ELECTRON_RENDERER_URL"];
   if (devServerUrl) {
